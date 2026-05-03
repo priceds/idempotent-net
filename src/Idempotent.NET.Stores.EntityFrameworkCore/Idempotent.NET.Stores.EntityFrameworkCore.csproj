@@ -5,7 +5,8 @@
     <IsAotCompatible>false</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET.Stores.EntityFrameworkCore</PackageId>
-    <Description>Entity Framework Core store for Idempotent.NET.</Description>
+    <Title>Idempotent.NET Entity Framework Core Store</Title>
+    <Description>Entity Framework Core idempotency store for Idempotent.NET that maps idempotency records into your existing DbContext.</Description>
     <AssemblyName>Idempotent.NET.Stores.EntityFrameworkCore</AssemblyName>
     <RootNamespace>Idempotent.Stores.EntityFrameworkCore</RootNamespace>
   </PropertyGroup>

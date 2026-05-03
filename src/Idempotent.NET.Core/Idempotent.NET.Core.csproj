@@ -5,7 +5,8 @@
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET.Core</PackageId>
-    <Description>Core abstractions for Idempotent.NET.</Description>
+    <Title>Idempotent.NET Core</Title>
+    <Description>Core abstractions, storage contracts, idempotency keys, request fingerprints, response models, and options for Idempotent.NET.</Description>
     <AssemblyName>Idempotent.NET.Core</AssemblyName>
     <RootNamespace>Idempotent</RootNamespace>
   </PropertyGroup>

@@ -5,7 +5,8 @@
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET.Http</PackageId>
-    <Description>Outbound HttpClient DelegatingHandler for Idempotent.NET.</Description>
+    <Title>Idempotent.NET HttpClient Handler</Title>
+    <Description>Outbound HttpClient DelegatingHandler that creates and reuses Idempotency-Key headers for retried unsafe requests.</Description>
     <AssemblyName>Idempotent.NET.Http</AssemblyName>
     <RootNamespace>Idempotent.Http</RootNamespace>
   </PropertyGroup>

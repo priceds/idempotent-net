@@ -5,7 +5,8 @@
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET</PackageId>
-    <Description>Meta-package: Stripe-grade idempotency for ASP.NET Core. One line. Done.</Description>
+    <Title>Idempotent.NET</Title>
+    <Description>Stripe-style idempotency middleware for ASP.NET Core with in-memory storage. Prevent duplicate POST, PUT, PATCH, and DELETE side effects by caching responses for safe client retries.</Description>
     <AssemblyName>Idempotent.NET</AssemblyName>
     <RootNamespace>Idempotent</RootNamespace>
   </PropertyGroup>

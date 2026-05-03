@@ -5,7 +5,8 @@
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET.Stores.Sql</PackageId>
-    <Description>Raw ADO.NET SQL store for Idempotent.NET (SQL Server, PostgreSQL, SQLite).</Description>
+    <Title>Idempotent.NET SQL Store</Title>
+    <Description>Raw ADO.NET idempotency store for Idempotent.NET with migrations and cleanup support for SQL Server, PostgreSQL, and SQLite.</Description>
     <AssemblyName>Idempotent.NET.Stores.Sql</AssemblyName>
     <RootNamespace>Idempotent.Stores.Sql</RootNamespace>
     <!-- CA2007: await using disposal cannot take ConfigureAwait without restructuring. CA2100: table names come from controlled config, not user input. -->

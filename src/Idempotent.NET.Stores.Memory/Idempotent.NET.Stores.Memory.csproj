@@ -5,7 +5,8 @@
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET.Stores.Memory</PackageId>
-    <Description>In-process memory store for Idempotent.NET.</Description>
+    <Title>Idempotent.NET Memory Store</Title>
+    <Description>In-process idempotency store for Idempotent.NET, suitable for tests, local development, and single-node applications.</Description>
     <AssemblyName>Idempotent.NET.Stores.Memory</AssemblyName>
     <RootNamespace>Idempotent.Stores.Memory</RootNamespace>
   </PropertyGroup>

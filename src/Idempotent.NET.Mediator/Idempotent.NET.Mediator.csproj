@@ -8,7 +8,8 @@
     <NoWarn>$(NoWarn);IL2026;IL3050</NoWarn>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET.Mediator</PackageId>
-    <Description>MediatR/Mediator/Wolverine pipeline behavior adapter for Idempotent.NET.</Description>
+    <Title>Idempotent.NET Mediator Pipeline</Title>
+    <Description>Pipeline behavior for Idempotent.NET request and command idempotency in MediatR-style mediator flows.</Description>
     <AssemblyName>Idempotent.NET.Mediator</AssemblyName>
     <RootNamespace>Idempotent.Mediator</RootNamespace>
   </PropertyGroup>

@@ -15,7 +15,9 @@
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageTags>idempotency;dotnet;aspnetcore;middleware;redis;sql;entity-framework;mediator;httpclient</PackageTags>
+    <PackageTags>idempotency;idempotent;dotnet;aspnetcore;minimal-api;middleware;safe-retries;deduplication;distributed-systems;resilience;redis;sql;postgresql;sqlserver;sqlite;entity-framework-core;mediatr;httpclient</PackageTags>
+    <PackageReleaseNotes>Initial public release of Idempotent.NET: ASP.NET Core idempotency middleware, in-memory/Redis/SQL/EF Core stores, MediatR-style pipeline behavior, outbound HttpClient key handling, source generator support, samples, tests, and benchmarks.</PackageReleaseNotes>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>

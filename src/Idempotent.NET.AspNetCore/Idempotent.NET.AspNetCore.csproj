@@ -5,7 +5,8 @@
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET.AspNetCore</PackageId>
-    <Description>ASP.NET Core middleware, attribute, and minimal API extensions for Idempotent.NET.</Description>
+    <Title>Idempotent.NET ASP.NET Core</Title>
+    <Description>ASP.NET Core middleware, endpoint extensions, and IdempotentAttribute support for request idempotency, response replay, in-flight conflicts, and fingerprint mismatch protection.</Description>
     <AssemblyName>Idempotent.NET.AspNetCore</AssemblyName>
     <RootNamespace>Idempotent</RootNamespace>
   </PropertyGroup>

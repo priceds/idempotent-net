@@ -5,7 +5,8 @@
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Idempotent.NET.Stores.Redis</PackageId>
-    <Description>Redis store for Idempotent.NET using StackExchange.Redis.</Description>
+    <Title>Idempotent.NET Redis Store</Title>
+    <Description>Distributed Redis idempotency store for Idempotent.NET using StackExchange.Redis and Lua-backed atomic claims for multi-node APIs.</Description>
     <AssemblyName>Idempotent.NET.Stores.Redis</AssemblyName>
     <RootNamespace>Idempotent.Stores.Redis</RootNamespace>
   </PropertyGroup>

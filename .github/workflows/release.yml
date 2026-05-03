@@ -33,7 +33,14 @@ jobs:
 
       - name: Extract version from tag
         id: version
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$version" == *-* ]]; then
+            echo "IS_PRERELEASE=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "IS_PRERELEASE=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Restore
         run: dotnet restore Idempotent.NET.sln
@@ -55,6 +62,24 @@ jobs:
 
           for proj in "${projects[@]}"; do
             dotnet build "$proj" -c Release --no-restore /p:Version=${{ steps.version.outputs.VERSION }}
+          done
+
+      - name: Test Release
+        run: |
+          test_projects=(
+            tests/Idempotent.NET.Tests/Idempotent.NET.Tests.csproj
+            tests/Idempotent.NET.Conformance/Idempotent.NET.Conformance.csproj
+            tests/Idempotent.NET.Integration.Tests/Idempotent.NET.Integration.Tests.csproj
+            tests/Idempotent.NET.Stores.Sql.Tests/Idempotent.NET.Stores.Sql.Tests.csproj
+            tests/Idempotent.NET.Stores.Redis.Tests/Idempotent.NET.Stores.Redis.Tests.csproj
+          )
+
+          frameworks=(net8.0 net10.0)
+
+          for tfm in "${frameworks[@]}"; do
+            for proj in "${test_projects[@]}"; do
+              dotnet test "$proj" -c Release -f "$tfm" --no-restore --logger "console;verbosity=minimal"
+            done
           done
 
       - name: Pack
@@ -85,4 +110,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ./nupkgs/*.nupkg
+          prerelease: ${{ steps.version.outputs.IS_PRERELEASE }}
           generate_release_notes: true
