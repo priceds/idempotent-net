@@ -102,15 +102,41 @@ builder.Services
 
 ### SQL
 
+Supports **PostgreSQL**, **SQL Server**, and **SQLite**. The store auto-creates the `idempotency_keys` table on first startup (`AutoMigrate = true` by default) — no manual DDL or migration script needed.
+
 ```csharp
 builder.Services
     .AddIdempotency()
     .AddSqlStore(options =>
     {
-        options.Provider = SqlProvider.PostgreSql;
+        options.Provider = SqlProvider.PostgreSql;   // PostgreSql | SqlServer | Sqlite
         options.ConnectionString = builder.Configuration.GetConnectionString("Postgres")!;
+        // options.AutoMigrate = false;  // opt out if you manage schema yourself
+        // options.TableName = "idempotency_keys";  // override table name
     });
 ```
+
+<details>
+<summary>Table schema (all providers)</summary>
+
+| Column | PostgreSQL | SQL Server | SQLite |
+|---|---|---|---|
+| `storage_key` (PK) | `VARCHAR(64)` | `NVARCHAR(64)` | `TEXT` |
+| `state` | `INTEGER` | `INTEGER` | `INTEGER` |
+| `fingerprint_hex` | `VARCHAR(64)` | `NVARCHAR(64)` | `TEXT` |
+| `created_at_ticks` | `BIGINT` | `BIGINT` | `INTEGER` |
+| `completed_at_ticks` | `BIGINT` | `BIGINT` | `INTEGER` |
+| `lease_expires_at_ticks` | `BIGINT` | `BIGINT` | `INTEGER` |
+| `expires_at_ticks` | `BIGINT` | `BIGINT` | `INTEGER` |
+| `status_code` | `INTEGER` | `INTEGER` | `INTEGER` |
+| `headers_json` | `TEXT` | `NVARCHAR(MAX)` | `TEXT` |
+| `body_base64` | `TEXT` | `NVARCHAR(MAX)` | `TEXT` |
+| `content_type` | `TEXT` | `NVARCHAR(MAX)` | `TEXT` |
+| `body_truncated` | `INTEGER` | `INTEGER` | `INTEGER` |
+
+Storage keys are SHA-256 hashes — the raw client `Idempotency-Key` value never appears in the database.
+
+</details>
 
 ### EF Core
 
@@ -118,6 +144,7 @@ builder.Services
 protected override void OnModelCreating(ModelBuilder modelBuilder)
 {
     modelBuilder.AddIdempotencyKeys();
+    // optionally: modelBuilder.Entity<IdempotencyKeyEntity>().ToTable("my_keys");
 }
 ```
 
@@ -141,18 +168,77 @@ Storage keys are SHA-256 hashes of the client key, scope, HTTP method, and path.
 
 ## Beyond HTTP
 
-MediatR pipeline behavior:
+### MediatR pipeline behavior
 
 ```csharp
 builder.Services.AddIdempotentBehavior();
 ```
 
-Outbound HTTP key injection:
+Implement `IIdempotentRequest<TResponse>` on any MediatR request to make it idempotent end-to-end, including through message queues and retry loops.
+
+### Outbound HTTP key injection
 
 ```csharp
 builder.Services.AddHttpClient("payments")
     .AddIdempotencyKeyHandler();
 ```
+
+Propagates the current request's idempotency key to outbound `HttpClient` calls automatically, so downstream services deduplicate on the same key without extra code.
+
+### Wolverine inbox pattern
+
+See `samples/InboxWithMassTransit/` for an end-to-end inbox example using Wolverine.
+
+## Source Generator and Analyzers
+
+The `Idempotent.NET.SourceGenerators` package (automatically included with `Idempotent.NET`) ships three Roslyn analyzers and a compile-time registry generator.
+
+### Analyzers
+
+| Diagnostic | Severity | Description |
+|---|---|---|
+| **IDM001** | Warning | `[Idempotent]` applied to a safe HTTP verb (GET, HEAD, OPTIONS). Safe verbs are already idempotent; the attribute has no effect and signals a design mistake. |
+| **IDM002** | Info | `[Idempotent(RequireKey = true)]` is declared but no 400 response is documented in OpenAPI attributes. Clients need to know a missing key returns 400. |
+| **IDM003** | Error | A type implements `IIdempotentRequest<T>` but has no `IdempotencyKey` string property. The MediatR behavior requires this property to compute the storage key. |
+
+### Registry generator
+
+At compile time the generator discovers every `IIdempotentRequest<T>` implementation in your assembly and emits:
+
+```csharp
+// auto-generated — do not edit
+public static partial class IdempotencyEndpointRegistry
+{
+    public static readonly FrozenSet<string> RequestTypes = FrozenSet.ToFrozenSet(new[]
+    {
+        "MyApp.Commands.CreateOrderCommand",
+        // ...
+    });
+}
+```
+
+This lets tooling and middleware inspect registered idempotent request types at zero runtime cost.
+
+## vs IdempotentAPI
+
+[IdempotentAPI](https://github.com/ikyriak/IdempotentAPI) is the established library in this space. Here is a direct comparison:
+
+| Feature | Idempotent.NET | IdempotentAPI v2.6 |
+|---|---|---|
+| Minimal API (`RequireIdempotency()`) | ✅ First-class | ❌ Controllers only |
+| MediatR pipeline behavior | ✅ Built-in | ❌ Not supported |
+| Outbound `HttpClient` key injection | ✅ Built-in | ❌ Not supported |
+| Wolverine inbox pattern | ✅ Sample included | ❌ Not supported |
+| Raw SQL store (no ORM) | ✅ PostgreSQL, SQL Server, SQLite | ❌ Not supported |
+| EF Core store | ✅ Plugs into existing `DbContext` | ✅ Supported |
+| Redis store | ✅ Supported | ✅ Supported |
+| Auto-creates SQL table | ✅ Yes (`AutoMigrate = true`) | N/A |
+| Roslyn analyzers | ✅ IDM001, IDM002, IDM003 | ❌ Not supported |
+| .NET 10 support | ✅ | ❌ (as of v2.6) |
+| Request fingerprinting (conflict detection) | ✅ SHA-256 | ✅ |
+| In-flight lease / watchdog renewal | ✅ | ❌ |
+
+The core difference in scope: IdempotentAPI is an HTTP filter for controller APIs. Idempotent.NET covers the full lifecycle — HTTP layer, message bus, outbound clients, and raw query infrastructure.
 
 ## Benchmarks
 
@@ -182,11 +268,11 @@ dotnet run -c Release --project benchmarks/Idempotent.NET.Benchmarks
 | `Idempotent.NET.AspNetCore` | Middleware, endpoint filters, and `[Idempotent]` |
 | `Idempotent.NET.Stores.Memory` | In-process store |
 | `Idempotent.NET.Stores.Redis` | Redis-backed distributed store |
-| `Idempotent.NET.Stores.Sql` | Raw ADO.NET store for SQL Server, PostgreSQL, and SQLite |
+| `Idempotent.NET.Stores.Sql` | Raw ADO.NET store for PostgreSQL, SQL Server, and SQLite |
 | `Idempotent.NET.Stores.EntityFrameworkCore` | EF Core-backed store |
 | `Idempotent.NET.Mediator` | MediatR request pipeline behavior |
 | `Idempotent.NET.Http` | Outbound `HttpClient` idempotency-key handler |
-| `Idempotent.NET.SourceGenerators` | Source generator support |
+| `Idempotent.NET.SourceGenerators` | Roslyn analyzers (IDM001–IDM003) and compile-time request registry |
 
 ## Samples
 
