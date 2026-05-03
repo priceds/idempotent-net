@@ -1,14 +1,10 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/priceds/idempotent-net/main/docs/IdemPotentNET.png" alt="Idempotent.NET - idempotency middleware and stores for .NET" width="100%" />
-</p>
+![Idempotent.NET - idempotency middleware and stores for .NET](https://raw.githubusercontent.com/priceds/idempotent-net/main/docs/IdemPotentNET.png)
 
-<p align="center">
-  <a href="https://www.nuget.org/packages/Idempotent.NET"><img alt="NuGet" src="https://img.shields.io/nuget/v/Idempotent.NET?color=0aa889&label=NuGet"></a>
-  <a href="https://www.nuget.org/packages/Idempotent.NET"><img alt="NuGet downloads" src="https://img.shields.io/nuget/dt/Idempotent.NET?color=2563eb"></a>
-  <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8.0-512bd4">
-  <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10.0-512bd4">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-0f172a">
-</p>
+[![NuGet](https://img.shields.io/nuget/v/Idempotent.NET?color=0aa889&label=NuGet)](https://www.nuget.org/packages/Idempotent.NET)
+[![NuGet downloads](https://img.shields.io/nuget/dt/Idempotent.NET?color=2563eb)](https://www.nuget.org/packages/Idempotent.NET)
+![.NET 8](https://img.shields.io/badge/.NET-8.0-512bd4)
+![.NET 10](https://img.shields.io/badge/.NET-10.0-512bd4)
+![License](https://img.shields.io/badge/license-MIT-0f172a)
 
 # Idempotent.NET
 
