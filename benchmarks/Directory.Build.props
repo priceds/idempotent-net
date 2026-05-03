@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <AnalysisMode>Minimum</AnalysisMode>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <!-- CA1707: BenchmarkDotNet benchmark methods conventionally use underscores for readability. -->
+    <!-- CA1515: Benchmark classes must be public for BenchmarkDotNet reflection. -->
+    <!-- CA2007/CA1001: Lifecycle managed by BenchmarkDotNet [GlobalSetup]/[GlobalCleanup]. -->
+    <NoWarn>$(NoWarn);CA1707;CA1515;CA2007;CA1001;CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

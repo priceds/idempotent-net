@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CA1515;CA1707;CA1812;CA2000;CA2007</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="coverlet.collector" />
+    <ProjectReference Include="..\..\src\Idempotent.NET.Core\Idempotent.NET.Core.csproj" />
+    <ProjectReference Include="..\..\src\Idempotent.NET.Http\Idempotent.NET.Http.csproj" />
+    <ProjectReference Include="..\..\src\Idempotent.NET.Mediator\Idempotent.NET.Mediator.csproj" />
+    <ProjectReference Include="..\..\src\Idempotent.NET.Stores.EntityFrameworkCore\Idempotent.NET.Stores.EntityFrameworkCore.csproj" />
+    <ProjectReference Include="..\..\src\Idempotent.NET.Stores.Memory\Idempotent.NET.Stores.Memory.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Project>
+  <!-- Import root settings first so samples inherit global compiler/analyzer settings. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <!-- Samples are demo code — relax analyzer strictness so style rules don't block builds. -->
+  <PropertyGroup>
+    <AnalysisMode>Minimum</AnalysisMode>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <NoWarn>$(NoWarn);CA1812;CA1050;CA2007;IDE0011;IDE0028;CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

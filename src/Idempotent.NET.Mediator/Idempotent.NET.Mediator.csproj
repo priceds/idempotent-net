@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsTrimmable>false</IsTrimmable>
+    <IsAotCompatible>false</IsAotCompatible>
+    <!-- Mediator pipelines use open-generic JSON which requires runtime reflection;
+         MediatR/Mediator/Wolverine are not AOT-compatible libraries. -->
+    <NoWarn>$(NoWarn);IL2026;IL3050</NoWarn>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Idempotent.NET.Mediator</PackageId>
+    <Description>MediatR/Mediator/Wolverine pipeline behavior adapter for Idempotent.NET.</Description>
+    <AssemblyName>Idempotent.NET.Mediator</AssemblyName>
+    <RootNamespace>Idempotent.Mediator</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Idempotent.NET.Core\Idempotent.NET.Core.csproj" />
+  </ItemGroup>
+</Project>

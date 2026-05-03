@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Idempotent.NET.Stores.Sql</PackageId>
+    <Description>Raw ADO.NET SQL store for Idempotent.NET (SQL Server, PostgreSQL, SQLite).</Description>
+    <AssemblyName>Idempotent.NET.Stores.Sql</AssemblyName>
+    <RootNamespace>Idempotent.Stores.Sql</RootNamespace>
+    <!-- CA2007: await using disposal cannot take ConfigureAwait without restructuring. CA2100: table names come from controlled config, not user input. -->
+    <NoWarn>$(NoWarn);CA2007;CA2100</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Idempotent.NET.Stores.Sql.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <ProjectReference Include="..\Idempotent.NET.Core\Idempotent.NET.Core.csproj" />
+  </ItemGroup>
+</Project>

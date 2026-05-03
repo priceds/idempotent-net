@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Idempotent.NET.Stores.Redis</PackageId>
+    <Description>Redis store for Idempotent.NET using StackExchange.Redis.</Description>
+    <AssemblyName>Idempotent.NET.Stores.Redis</AssemblyName>
+    <RootNamespace>Idempotent.Stores.Redis</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="StackExchange.Redis" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <ProjectReference Include="..\Idempotent.NET.Core\Idempotent.NET.Core.csproj" />
+  </ItemGroup>
+</Project>

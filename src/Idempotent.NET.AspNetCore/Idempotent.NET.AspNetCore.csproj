@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Idempotent.NET.AspNetCore</PackageId>
+    <Description>ASP.NET Core middleware, attribute, and minimal API extensions for Idempotent.NET.</Description>
+    <AssemblyName>Idempotent.NET.AspNetCore</AssemblyName>
+    <RootNamespace>Idempotent</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Idempotent.NET.Core\Idempotent.NET.Core.csproj" />
+  </ItemGroup>
+</Project>

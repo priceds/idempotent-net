@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsTrimmable>false</IsTrimmable>
+    <IsAotCompatible>false</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Idempotent.NET.Stores.EntityFrameworkCore</PackageId>
+    <Description>Entity Framework Core store for Idempotent.NET.</Description>
+    <AssemblyName>Idempotent.NET.Stores.EntityFrameworkCore</AssemblyName>
+    <RootNamespace>Idempotent.Stores.EntityFrameworkCore</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <ProjectReference Include="..\Idempotent.NET.Core\Idempotent.NET.Core.csproj" />
+  </ItemGroup>
+</Project>

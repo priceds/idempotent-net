@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- CA1707: test method names intentionally use underscores (T01_...) -->
+    <!-- CA2007: xUnit1030 forbids ConfigureAwait(false) in tests; xUnit v3 handles sync context -->
+    <!-- CA2000: HttpRequestMessage lifetime managed by HttpClient.SendAsync in tests -->
+    <!-- CA2234: string URI overloads are acceptable in tests -->
+    <!-- xUnit1051: CancellationToken in test helpers; low risk in integration tests -->
+    <NoWarn>$(NoWarn);CS1591;CA1707;CA2007;CA2000;CA2234;xUnit1051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="coverlet.collector" />
+    <ProjectReference Include="..\..\src\Idempotent.NET.AspNetCore\Idempotent.NET.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Idempotent.NET.Stores.Memory\Idempotent.NET.Stores.Memory.csproj" />
+    <ProjectReference Include="..\Idempotent.NET.Conformance\Idempotent.NET.Conformance.csproj" />
+  </ItemGroup>
+</Project>

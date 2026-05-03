@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Idempotent.NET</PackageId>
+    <Description>Meta-package: Stripe-grade idempotency for ASP.NET Core. One line. Done.</Description>
+    <AssemblyName>Idempotent.NET</AssemblyName>
+    <RootNamespace>Idempotent</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Idempotent.NET.Core\Idempotent.NET.Core.csproj" />
+    <ProjectReference Include="..\Idempotent.NET.AspNetCore\Idempotent.NET.AspNetCore.csproj" />
+    <ProjectReference Include="..\Idempotent.NET.Stores.Memory\Idempotent.NET.Stores.Memory.csproj" />
+  </ItemGroup>
+</Project>

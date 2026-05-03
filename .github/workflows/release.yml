@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  pack-and-publish:
+    name: Pack & Publish NuGet
+    runs-on: ubuntu-latest
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      DOTNET_NOLOGO: true
+      DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Extract version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore
+        run: dotnet restore Idempotent.NET.sln
+
+      - name: Build Release
+        run: |
+          projects=(
+            src/Idempotent.NET.Core/Idempotent.NET.Core.csproj
+            src/Idempotent.NET.AspNetCore/Idempotent.NET.AspNetCore.csproj
+            src/Idempotent.NET.Stores.Memory/Idempotent.NET.Stores.Memory.csproj
+            src/Idempotent.NET.Stores.Redis/Idempotent.NET.Stores.Redis.csproj
+            src/Idempotent.NET.Stores.EntityFrameworkCore/Idempotent.NET.Stores.EntityFrameworkCore.csproj
+            src/Idempotent.NET.Stores.Sql/Idempotent.NET.Stores.Sql.csproj
+            src/Idempotent.NET.Mediator/Idempotent.NET.Mediator.csproj
+            src/Idempotent.NET.Http/Idempotent.NET.Http.csproj
+            src/Idempotent.NET.SourceGenerators/Idempotent.NET.SourceGenerators.csproj
+            src/Idempotent.NET/Idempotent.NET.csproj
+          )
+
+          for proj in "${projects[@]}"; do
+            dotnet build "$proj" -c Release --no-restore /p:Version=${{ steps.version.outputs.VERSION }}
+          done
+
+      - name: Pack
+        run: |
+          projects=(
+            src/Idempotent.NET.Core/Idempotent.NET.Core.csproj
+            src/Idempotent.NET.AspNetCore/Idempotent.NET.AspNetCore.csproj
+            src/Idempotent.NET.Stores.Memory/Idempotent.NET.Stores.Memory.csproj
+            src/Idempotent.NET.Stores.Redis/Idempotent.NET.Stores.Redis.csproj
+            src/Idempotent.NET.Stores.EntityFrameworkCore/Idempotent.NET.Stores.EntityFrameworkCore.csproj
+            src/Idempotent.NET.Stores.Sql/Idempotent.NET.Stores.Sql.csproj
+            src/Idempotent.NET.Mediator/Idempotent.NET.Mediator.csproj
+            src/Idempotent.NET.Http/Idempotent.NET.Http.csproj
+            src/Idempotent.NET.SourceGenerators/Idempotent.NET.SourceGenerators.csproj
+            src/Idempotent.NET/Idempotent.NET.csproj
+          )
+
+          for proj in "${projects[@]}"; do
+            dotnet pack "$proj" -c Release --no-build --no-restore \
+              /p:Version=${{ steps.version.outputs.VERSION }} \
+              -o ./nupkgs
+          done
+
+      - name: Publish to NuGet.org
+        run: dotnet nuget push "./nupkgs/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ./nupkgs/*.nupkg
+          generate_release_notes: true

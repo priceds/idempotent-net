@@ -1,0 +1,36 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+_ReSharper.Caches/
+packages/
+*.nupkg
+*.snupkg
+TestResults/
+BenchmarkDotNet.Artifacts/
+.dotnet_cli/
+
+## Local agent handoff / scratch output
+.claude/
+BUILD_PROMPT.md
+FOR_GPT.md
+IDEMPOTENT_NET_PLAN.md
+int-test-*.txt
+test-*.txt
+
+## Node (for docs)
+node_modules/
+dist/
+.astro/
+
+## OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+## IDE
+.idea/
+*.DotSettings
+.vscode/settings.json
