@@ -82,7 +82,7 @@ jobs:
             dotnet build $project -c $env:CONFIGURATION -f '${{ matrix.tfm }}' --no-restore
           }
 
-      - name: Test non-Docker projects
+      - name: Build non-Docker test projects
         shell: pwsh
         run: |
           $testProjects = @(
@@ -93,20 +93,32 @@ jobs:
           )
 
           foreach ($project in $testProjects) {
-            dotnet test $project -c $env:CONFIGURATION -f '${{ matrix.tfm }}' --no-restore --logger 'console;verbosity=minimal' --collect 'XPlat Code Coverage'
+            dotnet build $project -c $env:CONFIGURATION -f '${{ matrix.tfm }}' --no-restore
           }
 
-      - name: Test Docker-backed stores
-        if: runner.os == 'Linux'
+      - name: Run non-Docker tests
         shell: pwsh
         run: |
-          $dockerProjects = @(
-            'tests/Idempotent.NET.Stores.Redis.Tests/Idempotent.NET.Stores.Redis.Tests.csproj'
+          $testProjects = @(
+            'tests/Idempotent.NET.Tests/Idempotent.NET.Tests.csproj',
+            'tests/Idempotent.NET.Conformance/Idempotent.NET.Conformance.csproj',
+            'tests/Idempotent.NET.Integration.Tests/Idempotent.NET.Integration.Tests.csproj',
+            'tests/Idempotent.NET.Stores.Sql.Tests/Idempotent.NET.Stores.Sql.Tests.csproj'
           )
 
-          foreach ($project in $dockerProjects) {
-            dotnet test $project -c $env:CONFIGURATION -f '${{ matrix.tfm }}' --no-restore --logger 'console;verbosity=minimal' --collect 'XPlat Code Coverage' --filter 'Category=Docker'
+          foreach ($project in $testProjects) {
+            Write-Host "=== $project ===" -ForegroundColor Cyan
+            dotnet run --project $project -c $env:CONFIGURATION -f '${{ matrix.tfm }}' --no-build --no-restore -- -noColor
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+
+      - name: Build Redis test project
+        if: runner.os == 'Linux'
+        run: dotnet build tests/Idempotent.NET.Stores.Redis.Tests/Idempotent.NET.Stores.Redis.Tests.csproj -c ${{ env.CONFIGURATION }} -f ${{ matrix.tfm }} --no-restore
+
+      - name: Run Redis tests
+        if: runner.os == 'Linux'
+        run: dotnet run --project tests/Idempotent.NET.Stores.Redis.Tests/Idempotent.NET.Stores.Redis.Tests.csproj -c ${{ env.CONFIGURATION }} -f ${{ matrix.tfm }} --no-build --no-restore -- -noColor
 
       - name: Upload coverage
         if: matrix.os == 'ubuntu-latest'

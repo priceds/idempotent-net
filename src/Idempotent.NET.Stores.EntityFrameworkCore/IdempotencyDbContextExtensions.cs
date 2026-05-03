@@ -23,6 +23,7 @@ public static class IdempotencyDbContextExtensions
         modelBuilder.Entity<IdempotencyKeyEntity>(entity =>
         {
             entity.HasKey(e => e.StorageKey);
+            entity.ToTable("idempotency_keys");
         });
 
         return modelBuilder;

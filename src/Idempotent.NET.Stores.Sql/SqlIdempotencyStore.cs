@@ -119,17 +119,16 @@ public sealed partial class SqlIdempotencyStore : IIdempotencyStore
     public async Task RenewLeaseAsync(IdempotencyKey key, TimeSpan additionalLease, CancellationToken ct)
     {
         var storageKey = key.ComputeStorageKey();
-        var now = _timeProvider.GetUtcNow();
+        var additionalTicks = additionalLease.Ticks;
 
         try
         {
             await using var conn = CreateConnection();
             await conn.OpenAsync(ct).ConfigureAwait(false);
 
-            var newLeaseExpiry = now + additionalLease;
             await using var cmd = conn.CreateCommand();
-            cmd.CommandText = $"UPDATE {_options.TableName} SET lease_expires_at_ticks = {Param("lease")} WHERE storage_key = {Param("k")}";
-            AddParam(cmd, "lease", newLeaseExpiry.UtcTicks);
+            cmd.CommandText = $"UPDATE {_options.TableName} SET lease_expires_at_ticks = lease_expires_at_ticks + {Param("ticks")} WHERE storage_key = {Param("k")}";
+            AddParam(cmd, "ticks", additionalTicks);
             AddParam(cmd, "k", storageKey);
             await cmd.ExecuteNonQueryAsync(ct).ConfigureAwait(false);
         }
